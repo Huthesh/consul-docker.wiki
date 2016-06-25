@@ -26,7 +26,7 @@ docker run -d --name=registrator --net=host \
 	gliderlabs/registrator:latest \
 	consul://<Consul external ip>:8500
 ```
-######2.a Verify 
+######2.a Verify Registrator
   Check the Registrator log
 ```
 #  docker logs registrator
