@@ -11,7 +11,7 @@ Follow these steps:
   	-bind=<external IP address>  \
   	-client=<Client IP Address> -bootstrap -ui
 ```
-If the container is started successfully we should be able to access Consul dashboard @ http://\<Client IP Address\>:8500/   
+If the container is started successfully we should be able to access Consul dashboard @ http://\<Client IP Address\>:8500/ and "dig @\<external IP address\> -p 8600 consul.service.consul" should display the DNS information
 + Consul should run in host network mode.     
 + consul agent -server will start the Consul in server mode       
 + -bind=<External IP address> IP Address used for Consul Cluster     
