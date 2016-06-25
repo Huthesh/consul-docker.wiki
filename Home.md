@@ -15,11 +15,13 @@ If the container is started successfully we should be able to access Consul dash
 + Consul should run in host network mode.     
 + consul agent -server will start the Consul in server mode       
 + -bind=<External IP address> IP Address used for Consul Cluster     
-+ -client=<Client IP Address> Expose Consul interfaces on this IP address. You can access dash board http://\<Client IP Address\>:8500/    
++ -client=<Client IP Address> Expose Consul interfaces on this IP address. You can access dash board http://\<Client IP Address\>:8500/  
+  
 + -bootstrap : To run the server in leaser mode. Only one Server in cluster can run in this mode   
 + -ui : Enables Consul dashboard. Otherwise Consul Dash board will not be available   
 
-##### 2. Install Registrator
+##### 2. Install [Registrator](http://gliderlabs.com/registrator/latest/user/quickstart/)      
+Registrator listen to Docker container start and stop events. And registers and deregisters the services in Cosul, when container is stopped or started.
 ```
 docker run -d --name=registrator --net=host \
 	--volume=/var/run/docker.sock:/tmp/docker.sock  \
@@ -43,7 +45,21 @@ docker run -d --name=registrator --net=host \
 
 ```
 
+##### 3. Run REDIS Container to verify the Service Discovery
+```
+docker run -d -P --name=redis redis
+```
 
+Once the redis container is running run following command. If everything is fine,then redis should be listed in the response.
+
+```
+# curl http://<cosul ip>:8500/v1/catalog/services
+
+{"consul":[],"consul-8500":[],"consul-8600":["udp"],"redis":[]}
+```
+At this stage we have service discovery is up and running. 
+
+##### 4. HAProxy reload using Consul template
 
 
 
